@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Shop BD | Buy Smart • Live Smart</title>
+<style>
+:root{--blue:#f07816;--cyan:#ffad42;--navy:#ffffff;--panel:#fff7ef;--ink:#242424;--muted:#6b7280}
+*{box-sizing:border-box}body{margin:0;background:#ffffff;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#ffffffed;border-bottom:1px solid #ffd3a6;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;font-size:1.25rem;letter-spacing:.2px}.brand span{color:var(--cyan)}.tag{font-size:.72rem;color:var(--muted)}
+button,input,select{font:inherit}button{border:0;border-radius:10px;padding:10px 14px;background:linear-gradient(90deg,#f07816,#ffad42);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#fff4e8;border:1px solid #f5b878;color:#9a4a08}button.danger{background:#a9253a}
+main{max-width:1100px;margin:auto;padding:18px 4%}.hero{border:1px solid #f5b878;border-radius:20px;padding:24px;background:linear-gradient(135deg,#fff7ed,#ffffff 55%,#ffe4c2);display:flex;justify-content:space-between;gap:20px;align-items:center}
+.hero h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.1;margin:0 0 10px}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted)}.hero .symbol{font-size:clamp(3rem,10vw,6rem);filter:drop-shadow(0 0 16px #008cff)}
+.toolbar{display:flex;gap:9px;margin:18px 0;flex-wrap:wrap}.toolbar input{flex:1;min-width:170px}
+input,select{width:100%;background:#ffffff;color:#242424;border:1px solid #e8b980;border-radius:9px;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}.card{background:linear-gradient(160deg,#ffffff,#fff7ef);border:1px solid #f5d0a5;border-radius:15px;padding:13px;display:flex;flex-direction:column;gap:8px}.pic{height:115px;display:grid;place-items:center;font-size:3.5rem;background:#fff4e8;border-radius:11px}.card h3{margin:0;font-size:1rem}.price{font-weight:900;color:#54e2ff}.card button{margin-top:auto}
+section{margin:24px 0}h2{font-size:1.25rem}.footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid #f2d1ad}
+.modal{position:fixed;inset:0;background:#0008;display:none;z-index:10;overflow:auto;padding:16px}.box{max-width:700px;margin:5vh auto;background:#ffffff;color:#242424;border:1px solid #f0b879;border-radius:18px;padding:18px}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}.row>*{flex:1}.row button{flex:0 0 auto}.small{font-size:.82rem;color:var(--muted)}.adminnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.listitem{border:1px solid #f2d1ad;border-radius:10px;padding:10px;margin:8px 0}.hidden{display:none}
+@media(max-width:560px){header{padding:10px 3%}.hero{padding:18px}.hero .symbol{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:9px}.pic{height:95px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">⚡ Master Shop <span>BD</span></div><div class="tag">Buy Smart • Live Smart</div></div><button onclick="openCart()">🛒 Cart <b id="cartCount">0</b></button></header>
+<main>
+<div class="hero"><div><h1>Latest Electronics<br>at <span>Best Price!</span></h1><p>আপনার পছন্দের গ্যাজেট, এক জায়গায়।</p><button onclick="document.getElementById('products').scrollIntoView()">Shop Now →</button></div><div class="symbol">🎧 📱</div></div>
+<div class="toolbar"><input id="search" placeholder="পণ্য খুঁজুন..." oninput="renderProducts()"><select id="category" onchange="renderProducts()"><option value="">সব ক্যাটাগরি</option><option>Earphones</option><option>Headphones</option><option>Mobile Accessories</option><option>Chargers</option><option>Speakers</option><option>Gadgets</option></select></div>
+<section id="products"><h2>🔥 জনপ্রিয় পণ্য</h2><div class="grid" id="productGrid"></div></section>
+</main><div class="footer">Master Shop BD • আপনার স্মার্ট শপ, এখন আপনার হাতেই</div>
+<div class="modal" id="cartModal"><div class="box"><div class="row"><h2>আপনার Cart</h2><button class="secondary" onclick="closeModal('cartModal')">বন্ধ</button></div><div id="cartItems"></div><h3 id="cartTotal"></h3><hr><h3>অর্ডার করতে তথ্য দিন</h3><input id="customerName" placeholder="আপনার নাম"><br><br><input id="customerPhone" placeholder="মোবাইল নম্বর"><br><br><input id="customerAddress" placeholder="ডেলিভারি ঠিকানা"><br><br><label for="paymentMethod">পেমেন্ট পদ্ধতি</label><br><select id="paymentMethod"><option value="Cash on Delivery">Cash on Delivery (পণ্য হাতে পেয়ে টাকা দিন)</option></select><br><br><button onclick="placeOrder()">অর্ডার নিশ্চিত করুন (Demo)</button><p class="small">Cash on Delivery নির্বাচন করা আছে। ডেমো অর্ডার এই ডিভাইসের ব্রাউজারে সেভ হবে; বাস্তব অর্ডার পরিচালনায় পরে সার্ভার লাগবে।</p></div></div>
+<div class="modal" id="adminModal"><div class="box"><div class="row"><h2>🔐 Admin Panel</h2><button class="secondary" onclick="closeModal('adminModal')">বন্ধ</button></div><div id="adminLogin"><p class="small">Demo admin access only. Live site requires secure server-side authentication.</p><input id="adminPass" type="password" placeholder="Admin passcode"><br><br><button onclick="loginAdmin()">Login</button></div><div id="adminContent" class="hidden"><div class="adminnav"><button onclick="showAdmin('manage')">Products</button><button onclick="showAdmin('orders')">Orders</button><button class="secondary" onclick="logoutAdmin()">Logout</button></div><div id="adminView"></div></div></div></div>
+<script>
+const starter=[
+{id:1,name:"Bluetooth Earbuds",cat:"Earphones",price:1250,emoji:"🎧",stock:12},
+{id:2,name:"Wireless Headphones",cat:"Headphones",price:2450,emoji:"🎵",stock:8},
+{id:3,name:"Fast Charger",cat:"Chargers",price:650,emoji:"🔌",stock:20},
+{id:4,name:"Portable Speaker",cat:"Speakers",price:1850,emoji:"🔊",stock:7},
+{id:5,name:"USB Type-C Cable",cat:"Mobile Accessories",price:250,emoji:"🔗",stock:30},
+{id:6,name:"Smart Watch",cat:"Gadgets",price:2200,emoji:"⌚",stock:5}
+];
+let products=JSON.parse(localStorage.getItem("msbd_products")||"null")||starter;
+let cart=JSON.parse(localStorage.getItem("msbd_cart")||"{}");
+let orders=JSON.parse(localStorage.getItem("msbd_orders")||"[]");
+const save=()=>{localStorage.setItem("msbd_products",JSON.stringify(products));localStorage.setItem("msbd_cart",JSON.stringify(cart));localStorage.setItem("msbd_orders",JSON.stringify(orders))};
+const money=n=>"৳ "+Number(n).toLocaleString("en-BD");
+function renderProducts(){let q=document.getElementById("search").value.toLowerCase(),cat=document.getElementById("category").value;let arr=products.filter(p=>p.name.toLowerCase().includes(q)&&(!cat||p.cat===cat));document.getElementById("productGrid").innerHTML=arr.map(p=>`<article class="card"><div class="pic">${p.emoji||"📦"}</div><h3>${esc(p.name)}</h3><div class="small">${esc(p.cat)} • Stock: ${p.stock}</div><div class="price">${money(p.price)}</div><button ${p.stock<1?"disabled":""} onclick="addCart(${p.id})">কার্টে যোগ করুন</button></article>`).join("")||"<p>কোনো পণ্য পাওয়া যায়নি।</p>";updateCount()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p||p.stock<1)return;cart[id]=(cart[id]||0)+1;save();updateCount()}
+function updateCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function openCart(){document.getElementById("cartModal").style.display="block";drawCart()}
+function drawCart(){let lines=Object.entries(cart).filter(([id,n])=>n>0).map(([id,n])=>{let p=products.find(x=>x.id==id);return p?`<div class="listitem"><div class="row"><div>${esc(p.name)}<br><b>${money(p.price*n)}</b></div><div><button class="secondary" onclick="qty(${id},-1)">−</button> ${n} <button class="secondary" onclick="qty(${id},1)">+</button> <button class="danger" onclick="removeCart(${id})">×</button></div></div></div>`:""});document.getElementById("cartItems").innerHTML=lines.join("")||"কার্ট খালি";document.getElementById("cartTotal").textContent="মোট: "+money(Object.entries(cart).reduce((sum,[id,n])=>sum+(products.find(p=>p.id==id)?.price||0)*n,0))}
+function qty(id,d){let p=products.find(x=>x.id==id);cart[id]=Math.max(0,Math.min(p?.stock||99,(cart[id]||0)+d));if(!cart[id])delete cart[id];save();drawCart();updateCount()}
+function removeCart(id){delete cart[id];save();drawCart();updateCount()}
+function placeOrder(){let name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim();if(!name||!phone||!address){alert("নাম, ফোন ও ঠিকানা পূরণ করুন।");return}let items=Object.entries(cart).map(([id,n])=>{let p=products.find(x=>x.id==id);return p?{name:p.name,qty:n,price:p.price}:null}).filter(Boolean);if(!items.length){alert("কার্ট খালি!");return}orders.unshift({id:Date.now(),date:new Date().toLocaleString("bn-BD"),name,phone,address,items,total:items.reduce((s,x)=>s+x.price*x.qty,0),status:"Pending",payment:document.getElementById("paymentMethod").value});cart={};save();closeModal("cartModal");renderProducts();alert("ডেমো অর্ডার সেভ হয়েছে। Admin Panel থেকে দেখুন।")}
+function openAdmin(){if(new URLSearchParams(location.search).get("admin")!=="1"){alert("Admin access is not available.");return}document.getElementById("adminModal").style.display="block"}
+function loginAdmin(){if(document.getElementById("adminPass").value==="1234"){document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminContent").classList.remove("hidden");showAdmin("manage")}else alert("পাসকোড সঠিক নয়")}
+function logoutAdmin(){document.getElementById("adminLogin").classList.remove("hidden");document.getElementById("adminContent").classList.add("hidden");document.getElementById("adminPass").value=""}
+function showAdmin(tab){if(tab==="manage"){document.getElementById("adminView").innerHTML=`<h3>পণ্য যোগ করুন</h3><input id="pname" placeholder="পণ্যের নাম"><br><br><select id="pcat"><option>Earphones</option><option>Headphones</option><option>Mobile Accessories</option><option>Chargers</option><option>Speakers</option><option>Gadgets</option></select><br><br><input id="pprice" type="number" placeholder="দাম (৳)"><br><br><input id="pstock" type="number" placeholder="স্টক"><br><br><input id="pemoji" placeholder="ইমোজি (যেমন 🎧)"><br><br><button onclick="addProduct()">পণ্য সেভ</button><h3>বর্তমান পণ্য</h3>${products.map(p=>`<div class="listitem">${esc(p.name)} — ${money(p.price)} | Stock ${p.stock} <button class="danger" onclick="deleteProduct(${p.id})">Delete</button></div>`).join("")}`}else{document.getElementById("adminView").innerHTML="<h3>অর্ডার তালিকা</h3>"+(orders.map(o=>`<div class="listitem"><b>#${o.id}</b> ${esc(o.name)} • ${esc(o.phone)}<br>${esc(o.address)}<br>${o.items.map(i=>esc(i.name)+" × "+i.qty).join(", ")}<br><b>${money(o.total)}</b> • ${o.status}<br><button onclick="setStatus(${o.id},'Confirmed')">Confirm</button> <button class='secondary' onclick="setStatus(${o.id},'Delivered')">Delivered</button></div>`).join("")||"এখনো কোনো অর্ডার নেই")}}
+function addProduct(){let name=document.getElementById("pname").value.trim(),cat=document.getElementById("pcat").value,price=+document.getElementById("pprice").value,stock=+document.getElementById("pstock").value,emoji=document.getElementById("pemoji").value.trim()||"📦";if(!name||price<=0||stock<0){alert("সঠিক নাম, দাম ও স্টক দিন");return}products.push({id:Date.now(),name,cat,price,stock,emoji});save();renderProducts();showAdmin("manage")}
+function deleteProduct(id){if(confirm("পণ্যটি মুছবেন?")){products=products.filter(p=>p.id!==id);delete cart[id];save();renderProducts();showAdmin("manage")}}
+function setStatus(id,status){let o=orders.find(x=>x.id===id);if(o)o.status=status;save();showAdmin("orders")}
+function closeModal(id){document.getElementById(id).style.display="none"}
+renderProducts();updateCount();
+</script>
+</body></html>
